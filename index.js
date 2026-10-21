@@ -449,9 +449,9 @@ export default defineApp(async (sdk) => {
   // 没有这个冲突。
   await sdk.hooks.on("session/compacted", async (event) => {
     const cleared = forgetSession(event);
-    if (cleared > 0) {
-      await sdk.logger.info(`answer-choice: 压缩完成，清掉 ${cleared} 条注入记号，下一轮重新注入`);
-    }
+    // 无条件打日志：cleared=0 正是「键没对上、规则被静默丢掉」的症状，打了才看得见。
+    const key = sessionKeyOf(event) || "no-key";
+    await sdk.logger.info(`answer-choice: 压缩完成，清掉 ${cleared} 条注入记号（key=${key}，下一轮重新注入）`);
   });
 
   await sdk.routes.register((app) => {
