@@ -352,7 +352,7 @@ function render() {
 
   bar.addEventListener("click", () => setExpanded(!isExpanded));
   bar.addEventListener("keydown", (event) => {
-    if (event.key !== "Enter" && event.key !== " ") return;
+    if (event.target !== bar || (event.key !== "Enter" && event.key !== " ")) return;
     event.preventDefault();
     setExpanded(!isExpanded);
   });
